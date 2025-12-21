@@ -33,7 +33,6 @@
   "destination": {
     "country": "RU",
     "city": "Москва",
-    "postalCode": "101000"
   }
 }
 ```
@@ -64,6 +63,26 @@
 
 ```
 
+### Запуск
+
+1. Установка зависимостей
+
+```shell
+npm install
+```
+
+2. Запуск тестов
+
+```shell
+npm run test
+```
+
+3. Запуск приложения
+
+```shell
+npm run start:dev
+```
+
 ### Архитектура
 
 Общая идея
@@ -78,11 +97,11 @@
 
 ```ts
 export interface DeliveryProvider {
-  readonly provider: string;
+    readonly provider: string;
 
-  calculate(
-    payload: CalculateDeliveryPayload,
-  ): Promise<DeliveryOption[]>;
+    calculate(
+        body: CalculateDeliveryRequestBodyDto,
+    ): Promise<DeliveryOptionResponseDto[]>;
 }
 ```
 
@@ -98,9 +117,9 @@ export interface DeliveryProvider {
 ```ts
 @Injectable()
 export class ProvidersRegistry {
-  private readonly providers: DeliveryProvider[];
+  private readonly providers: DeliveryProviderInterface[];
 
-  getAll(): DeliveryProvider[] {};
+  getAll(): DeliveryProviderInterface[] {};
 }
 ```
 
@@ -158,8 +177,12 @@ Promise.allSettled(
 
 Архитектура без боли и переписывания ядра позволяет добавить:
 
-- Кеширование расчетов 
+- Кеширование расчетов по хешам корзин
+- Рейт лимиты
+- Таймауты и ретраи
 - Фича флаги
+- Дедупликацию
+- Наблюдаемость
 - Разные тарифы B2B-B2C
 
 ## Часть 2
